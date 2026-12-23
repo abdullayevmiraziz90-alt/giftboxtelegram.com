@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIFTBOX — Telegram Stars, Premium va 5,000+ Original NFT Do'koni</title>
+    <meta name="description" content="GIFTBOX — Telegram Premium, Telegram Stars va 5,000+ Original TON NFT sovg'alarni O'zbekistonda eng arzon narxlarda 1-3 daqiqada sotib oling.">
+    <meta name="keywords" content="GIFTBOX, GIFTBOX Telegram, Telegram NFT, Telegram Stars, Telegram Premium sotib olish, Plush Pepe, Durov Cap, Lol Pop">
+    
+    <!-- SAYT IKONKASI VA TELEGRAM HAVOLA RASMI (LOGO.PNG) -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta property="og:site_name" content="GIFTBOX">
+    <meta property="og:title" content="GIFTBOX — Telegram Digital Store">
+    <meta property="og:description" content="GIFTBOX — Telegram Premium, Stars va 5,000+ Original NFT kolleksiyasi.">
+    <meta property="og:image" content="https://workers.dev">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://workers.dev">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GIFTBOX",
+      "alternateName": ["GIFTBOX Telegram", "GIFTBOX Store", "GIFTBOX UZ"],
+      "url": "https://workers.dev"
+    }
+    </script>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        .logo-photo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+        }
+        .status-box {
+            text-align: center;
+            padding: 16px 8px;
+        }
+        .spinner {
+            width: 54px;
+            height: 54px;
+            border: 5px solid rgba(0, 240, 255, 0.2);
+            border-top-color: #00f0ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .success-icon {
+            font-size: 62px;
+            margin-bottom: 12px;
+        }
+        .order-code-badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.14);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: #00f0ff;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-wrap">
+        <a href="#" class="logo-group">
+            <img src="logo.png" alt="GIFTBOX Logo" class="logo-photo">
+            <div class="logo-title">GIFTBOX</div>
+        </a>
+        <a href="#admin-contact" class="admin-btn">Admin bilan bog'lanish</a>
+    </div>
+</header>
+
+<section class="hero">
+    <h1><span>GIFTBOX</span> — Telegram Digital Store</h1>
+    <p>Telegram Premium, Stars va 5,000+ Original NFT Kolleksiya • Arzonidan boshlab #1 dan #5000 gacha</p>
+</section>
+
+<div class="container">
+    <div class="command-panel">
+        <div class="cmd-field">
+            <label>👤 Qabul qiluvchi Telegram @username:</label>
+            <input type="text" id="targetUser" placeholder="@username">
+        </div>
+        <div class="cmd-field">
+            <label>🔍 5,000 ta NFT yoki Stars ichidan qidirish:</label>
+            <input type="text" id="searchInput" placeholder="Lol Pop, Plush Pepe, Durov, #1, 1000 Stars..." oninput="handleSearch()">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('premium', this)">⭐ Telegram Premium</button>
+        <button class="tab-btn" onclick="switchTab('stars', this)">✨ Telegram Stars (Barchasi)</button>
+        <button class="tab-btn" onclick="switchTab('nft', this)">🎁 Barcha NFTlar (5,000 ta)</button>
+    </div>
+
+    <div id="premium" class="grid"></div>
+    <div id="stars" class="grid hidden"></div>
+    <div id="nft" class="grid hidden"></div>
+    <button id="loadMoreBtn" class="load-more hidden" onclick="loadMoreNFT()">Yana 60 ta NFT yuklash ↓</button>
+</div>
+
+<footer id="admin-contact">
+    <div class="footer-center">
+        <div class="footer-title">Admin bilan bog'lanish</div>
+        <div class="footer-sub">24/7 Tezkor qo'llab-quvvatlash xizmati</div>
+        
+        <div class="contact-stack">
+            <button onclick="openAdminTelegram()" class="contact-pill">
+                ✈️ Telegramdan bog'lanish
+            </button>
+            <a href="tel:+998333124488" class="contact-pill phone-pill">
+                📞 Muammo bo'yicha tel qilish
+            </a>
+        </div>
+    </div>
+</footer>
+
+<div id="payModal" class="modal">
+    <div class="modal-box">
+        <div id="stepPayForm">
+            <h2 style="font-size: 20px;">💳 Buyurtmani rasmiylashtirish</h2>
+            <div id="orderInfo" class="order-info"></div>
+
+            <div class="uzcard-visual">
+                <div style="font-size: 11px; color: #00f0ff; margin-bottom: 8px; font-weight: 700;">UZCARD (SO'M ORQALI TO'LOV)</div>
+                <div class="card-row">
+                    <span class="card-num">5614 6818 5891 3167</span>
+                    <button class="copy-btn" onclick="copyCard()">Nusxalash</button>
+                </div>
+            </div>
+
+            <input type="text" id="senderCardLast4" class="sender-input" placeholder="To'lov qilgan kartangiz oxirgi 4 raqami (masalan: 8899)">
+
+            <p style="font-size: 13px; color: #fbbf24; margin-bottom: 14px; line-height: 1.5;">
+                1. Yuqoridagi karta raqamiga to'lov qiling.<br>
+                2. Pastdagi yashil tugmani bosing va sahifani yopmang — buyurtma bajarilishi bilan shu yerda xabar chiqadi.
+            </p>
+
+            <button id="submitBtn" class="btn-green" onclick="completeOrder()">✅ To'ladim va Buyurtma berish</button>
+            <button class="btn-close" onclick="closeModal()">Bekor qilish</button>
+        </div>
+
+        <div id="stepWaiting" class="status-box hidden">
+            <div class="spinner"></div>
+            <h2 style="font-size: 20px; margin-bottom: 8px;">⏳ Buyurtmangiz bajarilmoqda...</h2>
+            <div id="waitingCode" class="order-code-badge">#GB0000</div>
+            <p style="font-size: 14px; color: #cbd5e1; line-height: 1.6; margin-bottom: 18px;">
+                To'lovingiz adminlarga yuborildi. Hozir sovg'a hisobingizga o'tkazilmoqda. Iltimos, ushbu oynani yopmang (1–3 daqiqa)...
+            </p>
+            <button class="btn-close" onclick="closeModal()">Yopish</button>
+        </div>
+
+        <div id="stepDone" class="status-box hidden">
+            <div class="success-icon">🎉</div>
+            <h2 style="font-size: 22px; color: #34d399; margin-bottom: 10px;">✅ Sizning buyurtmangiz bajarildi!</h2>
+            <p id="doneDetails" style="font-size: 14px; color: #e2e8f0; line-height: 1.6; margin-bottom: 20px;"></p>
+            <button class="btn-green" onclick="closeModal()">Ajoyib, rahmat!</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const BOT_TOKEN = "9280266062:AAHlpBtiXk92W6Zo_C9Nufw1_2WxthB5ZtI";
+    const ADMIN_CHAT_IDS = ["7984427079", "8737871447"];
+    const ADMIN_USER = "d010zz";
+    const USTAMA = 15000;
+
+    let statusCheckTimer = null;
+
+    function openAdminTelegram() {
+        const tgUrl = ["https:", "", "t.me", ADMIN_USER].join("/");
+        window.open(tgUrl, "_blank");
+    }
+
+    const premiumList = [
+        { name: "Telegram Premium — 1 Oy", price: 45000, icon: "⭐", badge: "1 OYLIK", desc: "Rasmiy obuna (1 oylik)", type: "premium" },
+        { name: "Telegram Premium — 3 Oy", price: 155000 + USTAMA, icon: "🌟", badge: "3 OYLIK", desc: "Rasmiy obuna (3 oylik)", type: "premium" },
+        { name: "Telegram Premium — 6 Oy", price: 215000 + USTAMA, icon: "💫", badge: "6 OYLIK", desc: "Rasmiy obuna (6 oylik)", type: "premium" },
+        { name: "Telegram Premium — 12 Oy", price: 390000 + USTAMA, icon: "👑", badge: "1 YILLIK", desc: "Rasmiy obuna (1 yillik)", type: "premium" }
+    ];
+
+    const starsAmounts = [
+        50, 75, 100, 150, 250, 350, 500, 750, 1000, 1500, 2500, 5000,
+        10000, 15000, 25000, 35000, 50000, 100000, 150000, 250000, 500000, 1000000
+    ];
+    const starsList = starsAmounts.map(function(amount) {
+        return {
+            name: amount.toLocaleString() + " Telegram Stars",
+            price: (amount * 205) + USTAMA,
+            icon: "✨",
+            badge: "STARS",
+            desc: "Hisobingizga tezkor yuboriladi",
+            type: "stars"
+        };
+    });
+
+    const realNftBase = atob("aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2dpZnQv");
+
+    const nftCollections = [
+        { title: "Lol Pop", slug: "lolpop", base: 140000, bg: "#2b0516" },
+        { title: "Homemade Cake", slug: "homemadecake", base: 160000, bg: "#290614" },
+        { title: "Jelly Bunny", slug: "jellybunny", base: 175000, bg: "#1f0832" },
+        { title: "Spiced Wine", slug: "spicedwine", base: 185000, bg: "#220707" },
+        { title: "Toy Bear", slug: "toybear", base: 200000, bg: "#241004" },
+        { title: "Berry Box", slug: "berrybox", base: 220000, bg: "#2a040e" },
+        { title: "Skull Flower", slug: "skullflower", base: 250000, bg: "#09090b" },
+        { title: "Eternal Rose", slug: "eternalrose", base: 270000, bg: "#2d0611" },
+        { title: "Kissed Frog", slug: "kissedfrog", base: 300000, bg: "#052e16" },
+        { title: "Sharp Tongue", slug: "sharptongue", base: 320000, bg: "#270510" },
+        { title: "Crystal Ball", slug: "crystalball", base: 350000, bg: "#1e1b4b" },
+        { title: "Scared Cat", slug: "scaredcat", base: 390000, bg: "#0f172a" },
+        { title: "Electric Skull", slug: "electricskull", base: 400000, bg: "#090d16" },
+        { title: "Vintage Cigar", slug: "vintagecigar", base: 430000, bg: "#1c1004" },
+        { title: "Loot Bag", slug: "lootbag", base: 470000, bg: "#022c22" },
+        { title: "Mini Oscar", slug: "minioscar", base: 500000, bg: "#271204" },
+        { title: "Signet Ring", slug: "signetring", base: 530000, bg: "#231403" },
+        { title: "Magic Potion", slug: "magicpotion", base: 590000, bg: "#170626" },
+        { title: "Diamond Ring", slug: "diamondring", base: 620000, bg: "#082f49" },
+        { title: "Perfume Bottle", slug: "perfumebottle", base: 650000, bg: "#270714" },
+        { title: "Ion Gem", slug: "iongem", base: 740000, bg: "#082f49" },
+        { title: "Precious Peach", slug: "preciouspeach", base: 860000, bg: "#270e05" },
+        { title: "Astral Shard", slug: "astralshard", base: 930000, bg: "#1e1b4b" },
+        { title: "Plush Pepe", slug: "plushpepe", base: 1450000, bg: "#052e16" },
+        { title: "Durov's Cap", slug: "durovscap", base: 2150000, bg: "#0f172a" }
+    ];
+
+    const allNFTs = [];
+    for (let i = 1; i <= 5000; i++) {
+        const col = nftCollections[(i - 1) % nftCollections.length];
+        const round = Math.floor((i - 1) / nftCollections.length);
+        const giftNum = round + 1;
+        const price = col.base + (round * 10000) + USTAMA;
+
+        const photoUrl = realNftBase + col.slug + "-" + giftNum + ".large.jpg";
+        const fallbackPhotoUrl = realNftBase + col.slug + "-1.large.jpg";
+
+        allNFTs.push({
+            id: i,
+            name: col.title + " #" + i,
+            price: price,
+            bg: col.bg,
+            photoUrl: photoUrl,
+            fallbackPhotoUrl: fallbackPhotoUrl,
+            badge: "NFT #" + i,
+            desc: "TON Blockchain Original NFT",
+            type: "nft"
+        });
+    }
+
+    let nftShownCount = 60;
+    let filteredNFTs = allNFTs;
+    let activeTab = "premium";
+
+    function createCardHTML(item) {
+        const safeName = item.name.replace(/'/g, "\\'");
+        if (item.type === "nft") {
+            return '<div class="card">' +
+                '<div>' +
+                    '<div class="nft-photo-wrap" style="background:' + item.bg + '">' +
+                        '<span class="nft-badge-top">' + item.badge + '</span>' +
+                        '<img src="' + item.photoUrl + '" alt="' + item.name + '" loading="lazy" onerror="this.onerror=null; this.src=\'' + item.fallbackPhotoUrl + '\';">' +
+                        '<span class="nft-model-tag">GIFTBOX Original</span>' +
+                    '</div>' +
+                    '<h3>' + item.name + '</h3>' +
+                    '<div class="desc">' + item.desc + '</div>' +
+                '</div>' +
+                '<div>' +
+                    '<div class="price">' + item.price.toLocaleString() + ' so\'m</div>' +
+                    '<button class="buy-btn" onclick="openOrder(\'' + safeName + '\', ' + item.price + ', \'nft\')">Sotib olish</button>' +
+                '</div>' +
+            '</div>';
+        }
+
+        return '<div class="card">' +
+            '<div>' +
+                '<div class="card-top">' +
+                    '<div class="icon-box">' + item.icon + '</div>' +
+                    '<span class="tag">' + item.badge + '</span>' +
+                '</div>' +
+                '<h3>' + item.name + '</h3>' +
+                '<div class="desc">' + item.desc + '</div>' +
+            '</div>' +
+            '<div>' +
+                '<div class="price">' + item.price.toLocaleString() + ' so\'m</div>' +
+                '<button class="buy-btn" onclick="openOrder(\'' + safeName + '\', ' + item.price + ', \'' + item.type + '\')">Sotib olish</button>' +
+            '</div>' +
+        '</div>';
+    }
+
+    function renderInitial() {
+        document.getElementById("premium").innerHTML = premiumList.map(createCardHTML).join("");
+        document.getElementById("stars").innerHTML = starsList.map(createCardHTML).join("");
+        renderNFTs();
+    }
+
+    function renderNFTs() {
+        const slice = filteredNFTs.slice(0, nftShownCount);
+        document.getElementById("nft").innerHTML = slice.map(createCardHTML).join("");
+        const btn = document.getElementById("loadMoreBtn");
+        if (activeTab === "nft" && nftShownCount < filteredNFTs.length) {
+            btn.classList.remove("hidden");
+        } else {
+            btn.classList.add("hidden");
+        }
+    }
+
+    function loadMoreNFT() {
+        nftShownCount += 60;
+        renderNFTs();
+    }
+
+    function handleSearch() {
+        const query = document.getElementById("searchInput").value.toLowerCase().trim();
+        if (query.length > 0 && activeTab !== "nft") {
+            switchTab("nft", document.querySelectorAll(".tab-btn")[2]);
+        }
+        filteredNFTs = allNFTs.filter(function(n) {
+            return n.name.toLowerCase().includes(query);
+        });
+        nftShownCount = 60;
+        renderNFTs();
+    }
+
+    function switchTab(tabId, btn) {
+        activeTab = tabId;
+        document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        ["premium", "stars", "nft"].forEach(function(id) {
+            document.getElementById(id).classList.add("hidden");
+        });
+        document.getElementById(tabId).classList.remove("hidden");
+        const btnMore = document.getElementById("loadMoreBtn");
+        if (tabId === "nft" && nftShownCount < filteredNFTs.length) {
+            btnMore.classList.remove("hidden");
+        } else {
+            btnMore.classList.add("hidden");
+        }
+    }
+
+    let currentOrder = {};
+
+    function openOrder(name, price, type) {
+        let user = document.getElementById("targetUser").value.trim();
+        if (!user) {
+            alert("⚠️ Avval qabul qiluvchi @username ni kiriting!");
+            document.getElementById("targetUser").focus();
+            return;
+        }
+        if (user.charAt(0) !== "@") {
+            user = "@" + user;
+        }
+        const orderCode = "#GB" + Math.floor(1000 + Math.random() * 9000);
+        currentOrder = { name: name, price: price, user: user, type: type, code: orderCode };
+
+        document.getElementById("stepPayForm").classList.remove("hidden");
+        document.getElementById("stepWaiting").classList.add("hidden");
+        document.getElementById("stepDone").classList.add("hidden");
+
+        document.getElementById("orderInfo").innerHTML =
+            "<div>🆔 <b>Buyurtma kodi:</b> <span style='color:#00f0ff;'><b>" + orderCode + "</b></span></div>" +
+            "<div>📦 <b>Mahsulot:</b> " + name + "</div>" +
+            "<div>👤 <b>Qabul qiluvchi:</b> " + user + "</div>" +
+            "<div>💰 <b>To'lov summasi:</b> <span style='color:#34d399;'><b>" + price.toLocaleString() + " so'm</b></span></div>";
+        document.getElementById("payModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("payModal").style.display = "none";
+        if (statusCheckTimer) {
+            clearInterval(statusCheckTimer);
+            statusCheckTimer = null;
+        }
+    }
+
+    function copyCard() {
+        navigator.clipboard.writeText("5614681858913167");
+        alert("✅ Karta raqami nusxalandi: 5614 6818 5891 3167");
+    }
+
+    async function completeOrder() {
+        const last4 = document.getElementById("senderCardLast4").value.trim() || "Kiritilmadi";
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳ Yuborilmoqda...";
+
+        const messageText =
+            "🚨 YANGI BUYURTMA (GIFTBOX SAYT)!\n\n" +
+            "🆔 Kod: " + currentOrder.code + "\n" +
+            "📦 Mahsulot: " + currentOrder.name + "\n" +
+            "👤 Qabul qiluvchi: " + currentOrder.user + "\n" +
+            "💰 Summa: " + currentOrder.price.toLocaleString() + " so'm\n" +
+            "💳 Qabul qiluvchi karta: 5614 6818 5891 3167\n" +
+            "🔢 Mijoz kartasi oxiri: " + last4 + "\n\n" +
+            "👉 Bajarib bo'lgach botga yozing: gift";
+
+        const apiRoot = ["https:", "", "api.telegram.org", "bot" + BOT_TOKEN].join("/");
+
+        try {
+            const requests = ADMIN_CHAT_IDS.map(function(chatId) {
+                const fullUrl = apiRoot + "/sendMessage?chat_id=" + chatId + "&text=" + encodeURIComponent(messageText);
+                return fetch(fullUrl, { mode: "no-cors" });
+            });
+            await Promise.all(requests);
+
+            document.getElementById("stepPayForm").classList.add("hidden");
+            document.getElementById("stepWaiting").classList.remove("hidden");
+            document.getElementById("waitingCode").textContent = currentOrder.code;
+
+            startPollingAdminReply(apiRoot);
+        } catch (err) {
+            alert("⚠️ Xatolik yuz berdi: " + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "✅ To'ladim va Buyurtma berish";
+        }
+    }
+
+    function startPollingAdminReply(apiRoot) {
+        if (statusCheckTimer) clearInterval(statusCheckTimer);
+        let baselineUpdateId = null;
+
+        statusCheckTimer = setInterval(async function() {
+            try {
+                const res = await fetch(apiRoot + "/getUpdates?offset=-5&t=" + Date.now());
+                const data = await res.json();
+                if (data && data.ok && data.result) {
+                    if (baselineUpdateId === null) {
+                        baselineUpdateId = data.result.length > 0 
+                            ? data.result[data.result.length - 1].update_id 
+                            : 0;
+                        return;
+                    }
+
+                    for (let i = 0; i < data.result.length; i++) {
+                        const upd = data.result[i];
+                        if (upd.update_id > baselineUpdateId && upd.message && upd.message.text) {
+                            const senderId = String(upd.message.from.id);
+                            const msgText = upd.message.text.toLowerCase().trim();
+
+                            if (ADMIN_CHAT_IDS.includes(senderId) &&
+                                (msgText.includes("gift") || msgText.includes("bajarildi") || msgText.includes("tashab"))) {
+                                
+                                clearInterval(statusCheckTimer);
+                                statusCheckTimer = null;
+
+                                document.getElementById("stepWaiting").classList.add("hidden");
+                                document.getElementById("stepDone").classList.remove("hidden");
+                                document.getElementById("doneDetails").innerHTML =
+                                    "<b>" + currentOrder.name + "</b> mahsuloti <b>" + currentOrder.user + "</b> hisobiga muvaffaqiyatli yuborildi!";
+                                return;
+                            }
+                        }
+                    }
+                }
+            } catch (e) {}
+        }, 2500);
+    }
+
+    renderInitial();
+</script>
+
+</body>
+</html>
